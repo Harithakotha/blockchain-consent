@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blockchain Consent Management Portal | DPDP Compliance</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Tabler Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.7.0/tabler-icons.min.css" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">
+          <i class="ti ti-shield-lock"></i>
+        </div>
+        <div>
+          <h1 class="brand-name">ConsentChain</h1>
+          <p class="brand-sub">DPDP-Compliant Consent Management Portal</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <span class="network-badge" id="network-badge">
+          <span class="dot"></span>
+          <span id="network-label">Ethereum Testnet</span>
+        </span>
+        <div class="user-avatar" title="Data Principal: You">DP</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== MAIN ===== -->
+  <main class="main-layout">
+
+    <!-- Stats Bar -->
+    <section class="stats-bar" aria-label="Consent statistics">
+      <div class="stat-card">
+        <span class="stat-value" id="stat-granted">0</span>
+        <span class="stat-label">Active consents</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="stat-revoked">0</span>
+        <span class="stat-label">Revoked</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="stat-total">0</span>
+        <span class="stat-label">On-chain records</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="stat-pending">0</span>
+        <span class="stat-label">Awaiting decision</span>
+      </div>
+    </section>
+
+    <!-- Tabs -->
+    <nav class="tabs" role="tablist" aria-label="Portal sections">
+      <button class="tab active" role="tab" aria-selected="true"  aria-controls="section-consents" onclick="switchTab('consents', this)">
+        <i class="ti ti-toggle-right"></i> My consents
+      </button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="section-orgs"     onclick="switchTab('orgs', this)">
+        <i class="ti ti-building"></i> Organizations
+      </button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="section-audit"    onclick="switchTab('audit', this)">
+        <i class="ti ti-list-details"></i> Audit log
+      </button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="section-about"    onclick="switchTab('about', this)">
+        <i class="ti ti-info-circle"></i> About
+      </button>
+    </nav>
+
+    <!-- ===== TAB: My Consents ===== -->
+    <section id="section-consents" class="tab-section active" role="tabpanel">
+      <div class="two-col">
+
+        <!-- Left: Org list -->
+        <div class="panel">
+          <p class="panel-title">Data processors</p>
+          <div id="org-list" role="listbox" aria-label="Select organization"></div>
+        </div>
+
+        <!-- Right: Consent toggles -->
+        <div class="panel">
+          <p class="panel-title" id="consent-panel-title">Select an organization</p>
+          <div id="consent-list">
+            <div class="empty-state">
+              <i class="ti ti-hand-click"></i>
+              <p>Choose an organization from the left to manage your consent preferences.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== TAB: Organizations ===== -->
+    <section id="section-orgs" class="tab-section" role="tabpanel">
+      <div class="panel">
+        <p class="panel-title">Registered data processors</p>
+        <div id="orgs-full"></div>
+      </div>
+    </section>
+
+    <!-- ===== TAB: Audit Log ===== -->
+    <section id="section-audit" class="tab-section" role="tabpanel">
+      <div class="panel">
+        <div class="panel-header-row">
+          <p class="panel-title" style="margin-bottom:0">Immutable blockchain audit trail</p>
+          <div style="display:flex;gap:8px">
+            <button class="btn" onclick="clearLog()">
+              <i class="ti ti-trash"></i> Clear
+            </button>
+            <button class="btn btn-primary" onclick="exportLog()">
+              <i class="ti ti-download"></i> Export CSV
+            </button>
+          </div>
+        </div>
+        <p class="panel-desc">Every consent action is recorded as a transaction on-chain. This log is append-only and tamper-proof.</p>
+        <div id="audit-log" class="log-area">
+          <div class="empty-state">
+            <i class="ti ti-database"></i>
+            <p>No transactions yet. Grant or revoke a consent to record the first entry.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TAB: About ===== -->
+    <section id="section-about" class="tab-section" role="tabpanel">
+      <div class="panel about-panel">
+        <div class="about-hero">
+          <div class="about-icon"><i class="ti ti-shield-lock"></i></div>
+          <h2>A Blockchain-Based Decentralized Consent Management Protocol for DPDP Compliance</h2>
+          <p class="about-authors">Mrs. G. Sujatha &nbsp;·&nbsp; K. Anusha &nbsp;·&nbsp; K. Haritha &nbsp;·&nbsp; V. Ajay Kumar</p>
+          <p class="about-affil">Department of Computer Science and Engineering (AI &amp; ML)<br>Kommuri Pratap Reddy Institute of Technology, Hyderabad, Telangana, India</p>
+        </div>
+
+        <div class="about-abstract">
+          <h3>Abstract</h3>
+          <p>
+            With the rapid growth of digital technologies and data-driven applications, the collection and processing of personal data have significantly increased, raising serious concerns about privacy and data protection. The Digital Personal Data Protection (DPDP) Act emphasizes the importance of obtaining, managing, and maintaining user consent in a transparent and secure manner.
+          </p>
+          <p>
+            This system proposes a blockchain-based decentralized consent management protocol that ensures secure, transparent, and tamper-proof handling of user consent. Smart contracts automate consent granting, validation, tracking, and revocation in real time without a centralized authority.
+          </p>
+        </div>
+
+        <div class="about-features">
+          <div class="feature-card">
+            <i class="ti ti-lock"></i>
+            <h4>Immutable records</h4>
+            <p>Consent decisions stored on a distributed ledger — no unauthorized alteration possible.</p>
+          </div>
+          <div class="feature-card">
+            <i class="ti ti-code"></i>
+            <h4>Smart contracts</h4>
+            <p>Automated enforcement of consent rules without reliance on a central authority.</p>
+          </div>
+          <div class="feature-card">
+            <i class="ti ti-eye"></i>
+            <h4>Full transparency</h4>
+            <p>Every action is auditable and verifiable by the data principal at any time.</p>
+          </div>
+          <div class="feature-card">
+            <i class="ti ti-user-check"></i>
+            <h4>User sovereignty</h4>
+            <p>You hold complete control over what data you share, with whom, and when.</p>
+          </div>
+        </div>
+
+        <div class="keywords-row">
+          <span class="keyword">Blockchain</span>
+          <span class="keyword">DPDP</span>
+          <span class="keyword">Consent Management</span>
+          <span class="keyword">Data Privacy</span>
+          <span class="keyword">Smart Contracts</span>
+          <span class="keyword">Decentralization</span>
+          <span class="keyword">Security</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Confirm modal -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h3 id="modal-title">Confirm action</h3>
+      <p id="modal-body">Are you sure?</p>
+      <div class="modal-actions">
+        <button class="btn" onclick="closeModal()">Cancel</button>
+        <button class="btn btn-danger" id="modal-confirm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
